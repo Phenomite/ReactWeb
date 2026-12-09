@@ -1,71 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Google AI Mode Button Replica</title>
+  <title>Google AI Mode button</title>
   <style>
-    @font-face {
-      font-family: "Google Sans";
-      font-style: normal;
-      font-weight: 400 700;
-      font-feature-settings: "calt" 0, "liga" 0;
-      font-display: swap;
-      src: url("https://fonts.gstatic.com/s/googlesans/v29/4UaGrENHsxJlGDuGo1OIlL3Owp4.woff2") format("woff2");
-      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-    }
-
-    @property --mask-angle {
-      syntax: "<angle>";
-      initial-value: 0deg;
-      inherits: true;
-    }
-
-    @property --gradient-angle {
-      syntax: "<angle>";
-      initial-value: 0deg;
-      inherits: true;
-    }
-
     html,
     body {
-      margin: 0;
       height: 100%;
+      margin: 0;
     }
 
     body {
       display: grid;
       place-items: center;
       background: #fff;
-      color: #16171a;
-      font: 400 14px/20px "Google Sans", Arial, sans-serif, "Noto Color Emoji";
     }
 
-    /* Action button */
-    .ai-mode-button {
+    .aim-button {
       position: relative;
       z-index: 0;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 4px;
       height: 36px;
       padding: 0 12px 0 8px;
       border: none;
       border-radius: 100px;
       background: none;
-      color: inherit;
-      font: inherit;
-      font-optical-sizing: none;
+      color: #16171a;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 20px;
       white-space: nowrap;
       cursor: pointer;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
-      transition: transform 80ms ease;
     }
 
-    /* Opaque pill fill masking the interior of the aurora so only the -1px blurred halo shows */
-    .ai-mode-button::after {
+    .aim-button::after {
       content: "";
       position: absolute;
       inset: 0;
@@ -73,50 +48,39 @@
       border-radius: inherit;
       background: #f3f5f6;
       pointer-events: none;
-      transition: background-color 120ms ease;
+      transition: background-color 50ms;
     }
 
-    .ai-mode-button:hover::after {
-      background: #eceff1;
+    .aim-button:hover::after {
+      background: #e4e6e7;
     }
 
-    .ai-mode-button:active {
-      transform: scale(0.97);
+    .aim-button:active::after {
+      background: #d6d8d8;
     }
 
-    .ai-mode-button:active::after {
-      background: #e2e6ea;
-    }
-
-    .ai-mode-button:focus-visible {
+    .aim-button:focus-visible {
       outline: none;
     }
 
-    .ai-mode-button:focus-visible::after {
+    .aim-button:focus-visible::after {
       outline: 2px solid #0b57d0;
       outline-offset: 2px;
     }
 
-    .ai-mode-button:disabled {
-      pointer-events: none;
-      opacity: 0.5;
-    }
-
-    .ai-mode-icon,
-    .ai-mode-label {
+    .aim-button__icon,
+    .aim-button__label {
       position: relative;
       z-index: 2;
     }
 
-    .ai-mode-icon {
+    .aim-button__icon {
       width: 20px;
       height: 20px;
-      fill: currentColor;
       flex-shrink: 0;
     }
 
-    /* Mouse-following rainbow aurora underlay */
-    .aurora {
+    .aim-button__aurora {
       position: absolute;
       inset: 0;
       z-index: 0;
@@ -124,18 +88,14 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 350ms;
-      will-change: --mask-angle, --gradient-angle, opacity;
+      will-change: opacity;
     }
 
-    .aurora:dir(rtl) {
-      scale: -1 1;
-    }
-
-    .ai-mode-button:hover .aurora {
+    .aim-button:hover .aim-button__aurora {
       opacity: 0.6;
     }
 
-    .aurora-layer {
+    .aim-button__aurora-layer {
       position: absolute;
       inset: -1px;
       border-radius: inherit;
@@ -145,30 +105,26 @@
       filter: blur(4px);
     }
 
-    .aurora-layer--crisp {
+    .aim-button__aurora-layer--sharp {
       filter: blur(1px);
     }
 
-    /* Stretched conic wedge mask following --mask-angle */
-    .aurora-mask {
+    .aim-button__aurora-mask {
       --arc: transparent 50%, black 68% 75%, transparent 89%;
       position: absolute;
       inset: 0;
       border-radius: inherit;
       scale: 4 1.5;
-      mask-image:
-        conic-gradient(from var(--mask-angle), var(--arc)),
-        conic-gradient(from var(--mask-angle), black 30%, transparent 50%, black 70%);
+      mask-image: conic-gradient(from var(--mask-angle), var(--arc)), conic-gradient(from var(--mask-angle), black 30%, transparent 50%, black 70%);
       -webkit-mask-composite: source-in;
       mask-composite: intersect;
     }
 
-    .aurora-layer--crisp .aurora-mask {
+    .aim-button__aurora-layer--sharp .aim-button__aurora-mask {
       --arc: transparent 62%, black 82%, transparent 89%;
     }
 
-    /* Trailing rainbow conic wheel rotating via --gradient-angle */
-    .aurora-mask::before {
+    .aim-button__aurora-mask::before {
       content: "";
       position: absolute;
       inset: 0;
@@ -179,128 +135,88 @@
       rotate: var(--gradient-angle);
       backface-visibility: hidden;
       transform: translateZ(0);
-      background: conic-gradient(
-        #3186ff 34%,
-        #9378ff 37%,
-        #f96bd6 39%,
-        #fc413d 41% 48%,
-        #ff6b2b 50%,
-        #fec700 52%,
-        #ffdb0f 56%,
-        #88de42 58%,
-        #0ebc5f 61% 65%,
-        #2eaab2 70%,
-        #00a9bb 72%,
-        #3186ff 73%
-      );
-    }
-
-    /* One-shot 1s welcome shimmer sweep on load */
-    @media (prefers-reduced-motion: no-preference) {
-      .aurora.is-welcome {
-        animation:
-          aurora-welcome-opacity 1s linear,
-          aurora-welcome-angles 1s cubic-bezier(0, 0, 0, 1);
-      }
-
-      .aurora.is-welcome .aurora-layer--soft {
-        animation: aurora-welcome-blur 1s linear;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .ai-mode-button:active {
-        transform: none;
-      }
-    }
-
-    @keyframes aurora-welcome-opacity {
-      0% { opacity: 0; animation-timing-function: cubic-bezier(0, 0, 0, 1); }
-      25%, 50% { opacity: 0.6; animation-timing-function: cubic-bezier(0.3, 0, 0.8, 0.15); }
-      100% { opacity: 0; }
-    }
-
-    @keyframes aurora-welcome-angles {
-      from { --gradient-angle: 170deg; --mask-angle: -90deg; }
-      to { --gradient-angle: 225deg; --mask-angle: 200deg; }
-    }
-
-    @keyframes aurora-welcome-blur {
-      0%, 100% { filter: blur(1px); }
-      15%, 45% { filter: blur(5px); }
-      25% { filter: blur(3px); }
+      background: conic-gradient(#3186ff 34%, #9378ff 37%, #f96bd6 39%, #fc413d 41% 48%, #ff6b2b 50%, #fec700 52%, #ffdb0f 56%, #88de42 58%, #0ebc5f 61% 65%, #2eaab2 70%, #00a9bb 72%, #3186ff 73%);
     }
 
     @media (forced-colors: active) {
-      .ai-mode-button {
-        border: 1px solid CanvasText;
-        color: LinkText;
+      .aim-button {
+        border: 1px solid canvastext;
+      }
+
+      .aim-button__icon,
+      .aim-button__label {
+        color: linktext;
       }
     }
   </style>
 </head>
-<body>
-  <button id="ai-mode-button" class="ai-mode-button" type="button">
-    <span class="aurora is-welcome" aria-hidden="true">
-      <span class="aurora-layer aurora-layer--soft"><span class="aurora-mask"></span></span>
-      <span class="aurora-layer aurora-layer--crisp"><span class="aurora-mask"></span></span>
-    </span>
-    <svg class="ai-mode-icon" focusable="false" aria-hidden="true" viewBox="0 -960 960 960">
-      <path d="M680-900q0 180 180 180-180 0-180 180 0-180-180-180 180 0 180-180ZM640-520a260 260 0 0 1-51 153l251 251-56 56-251-251a260 260 0 1 1-153-469v80a180 180 0 1 0 180 180h80Z"/>
-    </svg>
-    <span class="ai-mode-label">AI Mode</span>
-  </button>
 
+<body>
+  <button class="aim-button" type="button">
+    <span class="aim-button__aurora" aria-hidden="true">
+      <span class="aim-button__aurora-layer">
+        <span class="aim-button__aurora-mask"></span>
+      </span>
+      <span class="aim-button__aurora-layer aim-button__aurora-layer--sharp">
+        <span class="aim-button__aurora-mask"></span>
+      </span>
+    </span>
+    <svg class="aim-button__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path
+        d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+      <path d="M20 2v4" />
+      <path d="M22 4h-4" />
+      <circle cx="4" cy="20" r="2" />
+    </svg>
+    <span class="aim-button__label">AI Mode</span>
+  </button>
   <script>
     (() => {
-      const btn = document.getElementById("ai-mode-button");
-      const aurora = btn.querySelector(".aurora");
-
-      let target = 0, maskAngle = 0, gradAngle = 0, velocity = 0;
-      let rect = null, rafId = 0;
-
+      "use strict";
+      const button = document.querySelector(".aim-button");
+      const aurora = button.querySelector(".aim-button__aurora");
+      let rect = null;
+      let target = 0;
+      let mask = 0;
+      let grad = 0;
+      let velocity = 0;
+      let frame = 0;
+      const SCALE_X = 4;
+      const SCALE_Y = 1.5;
       const shortestDelta = (from, to) => {
         const d = (to - from) % 360;
         return ((2 * d) % 360) - d;
       };
-
-      const onMouseMove = (e) => {
+      function onPointerMove(event) {
         if (!rect) return;
-        const dx = (e.clientX - (rect.left + rect.width / 2)) / 4;
-        const dy = (e.clientY - (rect.top + rect.height / 2)) / 1.5;
+        const dx = (event.clientX - (rect.left + rect.width / 2)) / SCALE_X;
+        const dy = (event.clientY - (rect.top + rect.height / 2)) / SCALE_Y;
         target = (180 / Math.PI) * Math.atan2(dy, dx);
-      };
-
-      const tick = () => {
-        velocity = (velocity + shortestDelta(maskAngle, target) * 0.05) * 0.75;
-        maskAngle += velocity;
-
-        const delta = shortestDelta(gradAngle, maskAngle);
-        gradAngle += delta * Math.min(Math.abs(delta) / 90, 1) ** 3;
-
-        aurora.style.setProperty("--mask-angle", `${maskAngle - 167}deg`);
-        aurora.style.setProperty("--gradient-angle", `${gradAngle - 142}deg`);
-        rafId = requestAnimationFrame(tick);
-      };
-
-      aurora.addEventListener("animationend", () => aurora.classList.remove("is-welcome"), { once: true });
-
-      btn.addEventListener("mouseenter", () => {
-        aurora.classList.remove("is-welcome");
-        rect = btn.getBoundingClientRect();
+      }
+      function tick() {
+        velocity = (velocity + shortestDelta(mask, target) * 0.05) * 0.75;
+        mask += velocity;
+        const delta = shortestDelta(grad, mask);
+        grad += delta * Math.min(Math.abs(delta) / 90, 1) ** 3;
+        aurora.style.setProperty("--mask-angle", (mask - 167) + "deg");
+        aurora.style.setProperty("--gradient-angle", (grad - 142) + "deg");
+        frame = requestAnimationFrame(tick);
+      }
+      button.addEventListener("mouseenter", () => {
+        rect = button.getBoundingClientRect();
         velocity = 0;
-        btn.addEventListener("mousemove", onMouseMove);
-        if (!rafId) tick();
+        button.addEventListener("mousemove", onPointerMove);
+        if (!frame) tick();
       });
-
-      btn.addEventListener("mouseleave", () => {
-        velocity = 0;
+      button.addEventListener("mouseleave", () => {
         rect = null;
-        cancelAnimationFrame(rafId);
-        rafId = 0;
-        btn.removeEventListener("mousemove", onMouseMove);
+        cancelAnimationFrame(frame);
+        frame = 0;
+        button.removeEventListener("mousemove", onPointerMove);
       });
     })();
   </script>
 </body>
+
 </html>
